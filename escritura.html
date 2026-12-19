@@ -51,6 +51,14 @@
   .destacada { font-family: "Fraunces", Georgia, serif; font-style: italic; color: var(--accent); font-size: clamp(24px, 3vw, 30px); line-height: 1.15; margin: 0 0 12px; }
   .lectura .biblio { font-size: 15px; padding-left: 1.2em; text-indent: -1.2em; margin-bottom: .5em; }
   .lectura a { color: var(--accent); word-break: break-all; }
+  .carrusel { position: relative; margin-top: 32px; }
+  .galeria { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 14px; scrollbar-width: thin; }
+  .slide { flex: 0 0 auto; margin: 0; scroll-snap-align: center; }
+  .slide img { height: min(520px, 62vh); width: auto; max-width: 86vw; object-fit: contain; border-radius: 18px; box-shadow: var(--shadow); background: var(--surface); }
+  .slide figcaption { font-size: 14px; color: var(--ink-2); margin-top: 8px; max-width: 360px; }
+  .flecha-g { position: absolute; top: 45%; z-index: 2; }
+  .flecha-g.ant { left: -8px; } .flecha-g.sig { right: -8px; }
+  @media (max-width: 760px) { .flecha-g { display: none; } }
   @media (max-width: 760px) { .taller { grid-template-columns: 1fr; } .lectura { font-size: 16.5px; } }
 </style>
 </head>
@@ -70,6 +78,7 @@
     <nav class="nav-links" aria-label="Secciones">
       <a href="#escritura">Escritura</a>
       <a href="#poemas">Poemas</a>
+      <a href="#arte">Arte</a>
       <a href="#talleres">Talleres</a>
       <a href="#contacto">Contacto</a>
       <a class="volver" href="index.html">← Portfolio técnico</a>
@@ -153,19 +162,13 @@
 <section class="bloque" id="poemas" style="padding-top:0">
   <div class="wrap">
     <p class="etiqueta">Poemas</p>
-    <h2 class="titulo display">Poemas y <em>poemas ensayo.</em></h2>
+    <h2 class="titulo display">Poemas, prosas y <em>cuentos.</em></h2>
     <div class="obras">
       <article class="obra">
         <span class="tipo">Poema</span>
         <h3>Gluc gluc</h3>
         <blockquote>"Inhalo aire, exhalo lágrimas."</blockquote>
         <button class="leer" type="button" data-texto="p-gluc">Leer completo</button>
-      </article>
-      <article class="obra">
-        <span class="tipo">Poema</span>
-        <h3>Adicta a la oxitocina</h3>
-        <blockquote>"De la apatía eterna…"</blockquote>
-        <button class="leer" type="button" data-texto="p-oxitocina">Leer completo</button>
       </article>
       <article class="obra">
         <span class="tipo">Poema</span>
@@ -194,7 +197,66 @@
         <blockquote>"Lo finito se anonada en presencia de lo infinito." <small>(Pascal)</small></blockquote>
         <button class="leer" type="button" data-texto="t-eternidad">Leer completo</button>
       </article>
+      <article class="obra">
+        <span class="tipo">Prosa poética</span>
+        <h3>Cenizas quemadas</h3>
+        <blockquote>"Cansada del desprecio propio, cada persona se quema viendo las cenizas de sus propios cigarros…"</blockquote>
+        <button class="leer" type="button" data-texto="t-cenizas">Leer completo</button>
+      </article>
+      <article class="obra">
+        <span class="tipo">Prosa poética</span>
+        <h3>Cristales</h3>
+        <blockquote>"Piso el cristal, de la ventana oxidada en el tiempo."</blockquote>
+        <button class="leer" type="button" data-texto="t-cristales">Leer completo</button>
+      </article>
+      <article class="obra">
+        <span class="tipo">Reflexión</span>
+        <h3>Volver a quererme</h3>
+        <blockquote>"¿Cómo volver a aprender a quererme si cuando se suponía que me cuidaba dejé de entenderme para pensarte a vos?"</blockquote>
+        <button class="leer" type="button" data-texto="t-quererme">Leer completo</button>
+      </article>
+      <article class="obra">
+        <span class="tipo">Cuento</span>
+        <h3>Todos merecen sanar sus heridas</h3>
+        <blockquote>"¡HARTO ME TENÉS!"</blockquote>
+        <button class="leer" type="button" data-texto="t-sanar">Leer completo</button>
+      </article>
+      <article class="obra">
+        <span class="tipo">Cuento</span>
+        <h3>Tristeza</h3>
+        <blockquote>"¿Por qué siempre pienso en vos cuando estoy con él?"</blockquote>
+        <button class="leer" type="button" data-texto="t-tristeza">Leer completo</button>
+      </article>
     </div>
+  </div>
+</section>
+
+<section class="bloque" id="arte" style="padding-top:0">
+  <div class="wrap">
+    <p class="etiqueta">Arte digital</p>
+    <h2 class="titulo display">Mi mirada, <em>en imágenes.</em></h2>
+    <p class="intro">Pósters, collages digitales y video. Deslizá para ver más.</p>
+    <div class="carrusel">
+      <button class="d-btn flecha-g ant" type="button" aria-label="Anterior">←</button>
+      <div class="galeria" tabindex="0" aria-label="Galería de arte digital">
+        <figure class="slide"><img src="img/arte/arte-01.webp" alt="Póster: la frase en letras negras enormes sobre rojo oscuro, un planeta Tierra en llamas y una mano que sostiene una vela derretida." loading="lazy"><figcaption>Que arda el dolor del mundo en mí</figcaption></figure>
+        <figure class="slide"><img src="img/arte/arte-02.webp" alt="Póster de la serie Click: tipografía art déco sobre papel envejecido ocre, tres gatos negros y un pentagrama." loading="lazy"><figcaption>Click: dónde vamos siempre hacemos amigos nuevos</figcaption></figure>
+        <figure class="slide"><img src="img/arte/arte-03.webp" alt="Póster de la serie Click: una nariz dibujada que sangra, con la palabra ayuda en vertical a los dos lados." loading="lazy"><figcaption>Click: creo que necesito ayuda</figcaption></figure>
+        <figure class="slide"><img src="img/arte/arte-04.webp" alt="Póster de la serie Click: una bolsa dibujada en el centro y la frase en arco alrededor." loading="lazy"><figcaption>Click: ella sopla la bolsa como armónica</figcaption></figure>
+        <figure class="slide"><img src="img/arte/arte-05.webp" alt="Póster de la serie Click: el Obelisco de Buenos Aires, edificios y una senda peatonal, con la frase a lo largo del Obelisco." loading="lazy"><figcaption>Click: estoy solo en esta ciudad</figcaption></figure>
+        <figure class="slide"><img src="img/arte/arte-06.webp" alt="Póster de la serie Click: una mano con un reloj Casio que levanta el dedo mayor, con la frase en letras altas." loading="lazy"><figcaption>Click: nunca llego a horario</figcaption></figure>
+        <figure class="slide"><img src="img/arte/arte-07.webp" alt="Collage sobre flores lilas con objetos recortados y un texto manuscrito sobre el arte y el miedo." loading="lazy"><figcaption>¿Dudas de todo lo que hacés?</figcaption></figure>
+        <figure class="slide"><img src="img/arte/arte-08.webp" alt="Collage político de stencils y pintadas callejeras sobre rojo, con un gato negro y un fantasma comunista." loading="lazy"><figcaption>Silence, void, chaos</figcaption></figure>
+        <figure class="slide"><img src="img/arte/arte-09.webp" alt="Collage con espirales rojas, ojos, una ola japonesa y un texto manuscrito sobre una mano soltada." loading="lazy"><figcaption>Sorprendida e indignada</figcaption></figure>
+        <figure class="slide"><img src="img/arte/arte-10.webp" alt="Collage con manos que casi se tocan, una botella con grietas de kintsugi y una frase de Cenizas quemadas." loading="lazy"><figcaption>Tan rota que mis lágrimas</figcaption></figure>
+        <figure class="slide"><img src="img/arte/arte-11.webp" alt="Collage sobre agua azul con un querubín, hongos, esqueletos abrazados y una casa embrujada." loading="lazy"><figcaption>Santa querida pequeña</figcaption></figure>
+        <figure class="slide"><img src="img/arte/arte-12.webp" alt="Collage con soles, luna, reloj de arena, la Mona Lisa con un gato y una calavera fumando." loading="lazy"><figcaption>Constante en el silencio</figcaption></figure>
+        <figure class="slide"><img src="img/arte/arte-13.webp" alt="Collage vertical simétrico con un cáliz dorado, rosas, palomas y estrellas sobre negro." loading="lazy"><figcaption>May the flowers remind us</figcaption></figure>
+        <figure class="slide"><img src="img/arte/arte-14.webp" alt="Collage con un corazón anatómico en llamas, cartas de tarot de los amantes y manos rojas." loading="lazy"><figcaption>Pathetic.</figcaption></figure>
+      </div>
+      <button class="d-btn flecha-g sig" type="button" aria-label="Siguiente">→</button>
+    </div>
+    <a class="btn lleno" href="https://www.tiktok.com/@foliolenah/video/7695964555863756053" target="_blank" rel="noopener" style="margin-top:24px">Ver mi video en TikTok <span class="flecha" aria-hidden="true">→</span></a>
   </div>
 </section>
 
@@ -443,20 +505,6 @@ Bailá con tus dedos sobre mi almohada y respirá por sobre mi cuello. El calor 
 <p class="estrofa">La mente caótica, salta entre pesadillas y no logra iluminar ninguna. Los rincones que me acechan, el ‘nunca ser suficiente’ que con cualquier discurso se avala.</p>
 <p class="estrofa">No importa cuánto me esfuerce, las piernas cada vez más cansadas y los escalones en alza por la eternidad.</p>
 <p class="estrofa">Gluc gluc, las gotas en la bañera. Tic tac, pierdo la respiración.</p>
-    </div>
-  </div>
-</dialog>
-
-<dialog class="caso texto" id="p-oxitocina" aria-labelledby="h-p-oxitocina">
-  <div class="d-cab"><span class="tipo">Poema</span><button class="d-btn cerrar" type="button" aria-label="Cerrar">✕</button></div>
-  <div class="d-cuerpo">
-    <h2 id="h-p-oxitocina">Adicta a la oxitocina</h2>
-    <div class="lectura poema-txt">
-<p class="estrofa">De la apatía eterna, a la ansiedad que explota por mis poros exigiendo la atención de mis dedos, con la menos dulzura posible.
-¿Cómo no voy a pensarte? Si me hice adicta a tu oxitocina. Contrae y estremece mí cuerpo, fantaseando con unas manos más suaves que atiendan mí piel.
-Proviene de rápido y nacimiento en griego, y entonces entiendo por qué cambia tan brusca mis sensaciones cuando te veo entrar, sonreír, hablar. Nace el proceso de admiración con la misma velocidad con la que te veo parpadear.
-No puedo dejar de pensarte, quiero darme vuelta, mirarte. Estás tan lindo, estético, equilibrado ¿me compartís un poco para mí estabilidad?
-No es tu culpa, pero tampoco quiero pensar que es mía. Solo se dio, porque seamos sinceros ¿quién no se fascinaría con esa sonrisa?</p>
     </div>
   </div>
 </dialog>
@@ -767,7 +815,118 @@ Llenaré mis paredes de azul y amarillo, buscando formar el verte que tanto amab
   </div>
 </dialog>
 
+<dialog class="caso texto" id="t-cenizas" aria-labelledby="h-t-cenizas">
+  <div class="d-cab"><span class="tipo">Prosa poética</span><button class="d-btn cerrar" type="button" aria-label="Cerrar">✕</button></div>
+  <div class="d-cuerpo">
+    <h2 id="h-t-cenizas">Cenizas quemadas</h2>
+    <p class="aviso">Aviso de contenido: Habla de salud mental y de medicación.</p>
+    <div class="lectura">
+<p>Cansada del desprecio propio, cada persona se quema viendo las cenizas de sus propios cigarros desvanecidos entre los dedos, prendiendo el siguiente antes de depositar la colilla en el cenicero. El dolor de ver ojos que no hablan por esperar tener menos frío en las noches. ¿Quiénes son tus amigos de verdad? En la disyuntiva de dejarme usar por placer y estar agotada del mismo baile. Todos somos diferentes y sin embargo nos esforzamos tanto por actuar similar; ya ni hablar de tus oscuridades se siente tan especial, cuando todos estamos masacrados bajo el mismo sistema de opresión emocional. ¿Cómo ignoran con tanto énfasis que todo está podrido, de dónde sacan esa energía cuando yo necesito pastillas para levantarme de la cama?</p>
+<p>¿Cómo no se nos cae la cara cuando rogamos ser queridos sin tener la capacidad de mirarnos primero? Sin filtros, sin rutina arrolladora, solo un alma vacía tratando de ubicar dónde se encuentra su dolor.</p>
+<p>Suena el tic del celular y un espasmo recorre mi espalda, se tensan mis músculos, mis dedos se congelan y mi mirada involuntariamente busca dopamina a falta de la oxitocina de tus brazos. Tan rota que mis lágrimas se pierden de camino a mis ojos, y todavía no me tomé el tiempo de asfaltar el camino en oro.</p>
+<p>Tengo que conectarme con mi cuerpo, mis traumas, para aliviar el estrés y dejar de canalizarlos por mi piel, generando estrías del esfuerzo por no caer. Pero después de tratar tanto tiempo la idea y necesidad recién me cuento que regalarlo por migajas no es la manera de entenderlo y darle el espacio de sufrir. "Si no te podés dar el tiempo para respirar 4 exhalaciones profundas, ¿no creés que lo estás sobreexigiendo?" Entre palpitares y tics mi cuerpo me pide por favor ser escuchado y yo lo acallo llenándolo con tu tacto. Escuchame, basta de darme sombras y brindame un abrazo sincero.</p>
+<p>Sentir en el cuerpo, aliviar el cuerpo, reclinar el cuerpo y respirar, mantra sagrado que me permite escuchar los susurros de rabia y deslizar un perdón.</p>
+<p>Dudando de a quién le importo y quién está cuando lo necesite, me pregunto: ¿soy más fuerte de lo que creo o me creen más fuerte de lo que soy? A veces solo quiero hacerme un ovillo de lana y derretirme en mi propia suavidad, pero ya la gasté enredando tu pelo entre mis dedos. Sigo corriendo contra el miedo de caerme y no levantar. "Solo quiero paz, y me da miedo cuando siento eso", deslizó entre sus labios, y la entiendo, más de lo que me gustaría. Sé que cualquier mejora que encontremos es un placebo momentáneo. El amargor pasando por la garganta, opacado con Coca-Cola para estar un día más en un mundo de mierda donde yo no pedí estar. ¿Por qué abandonar la partida que me obligaron a jugar está tan mal pero mantenerme girando en tu rueda es de lo más normal? Mientras todo cae en este sistema maldito nos obligan a resistir cuando todo es basura, oxidado, corroído; no hay dónde pisar sin encontrar arena movediza. Pero ni se te ocurra parar, ¡corré, corré más rápido! Que si no te alcanza la realidad, estás en la mierda y toda tu vida solo va a ser un intento por escapar.</p>
+<p>Escribir hasta cansarme, descargarme, no curarme.</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="caso texto" id="t-cristales" aria-labelledby="h-t-cristales">
+  <div class="d-cab"><span class="tipo">Prosa poética</span><button class="d-btn cerrar" type="button" aria-label="Cerrar">✕</button></div>
+  <div class="d-cuerpo">
+    <h2 id="h-t-cristales">Cristales</h2>
+    <div class="lectura">
+<p>Piso el cristal, de la ventana oxidada en el tiempo. Los vidrios que nunca me animé a barrer.</p>
+<p>Dejo que se me tuerza el gesto. Con los labios apretados y el talón palpitando, proceso lentamente las palabras: "Es hora de abrir los ojos".</p>
+<p>Infinitos burdeos se arrastran de acá para allá. En la habitación, marcados: los trazos indecisos de pies adoloridos que persiguen la añoranza de un mañana mejor. Diferentes tonos, diferentes capas, días y días atravesando la misma ventana que se limita a recordar.</p>
+<p>Respiro, los callos son tan profundos que no distinguen lo terso de otra posibilidad.</p>
+<p>¿Si por fin retiro esos trocitos, volverían a sangrar? ¿Cuando quede el hueco de la realidad, ahora con qué los voy a llenar?</p>
+<p>Por fin, suelto el gesto y percibo que las arrugas no se hicieron permanentes, que ya sé barrer aunque no me guste. Y que ahora entra más sol en la habitación.</p>
+<p>Pero no, los huequitos del tiempo no se fueron, ni se van a ir. Los callos no se ablandan y solo toca entender que es una grieta más con la cual coexistir.</p>
+<p>En ese momento contemplo: no es lo único oxidado de la habitación. Todo este tiempo el viento entró, removiendo y corroyendo el espacio. Las hojas amontonadas en la esquina, el polvo sobre las repisas. ¿Cuándo dejó esta habitación de ser mía?</p>
+<p>Era la vista favorita, lo sé, todos lo saben. La luz más cálida, el perfume más marcado y los colores más vivos. Quizás por eso nadie me dijo, no quisieron verme llorar, pero en las noches helaba igual.</p>
+<p>Caminé hasta el patio, mi ilusión favorita. La vista hace tiempo no era igual.</p>
+<p>Ya nada me ataba, la perspectiva empezó a mudar.</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="caso texto" id="t-quererme" aria-labelledby="h-t-quererme">
+  <div class="d-cab"><span class="tipo">Reflexión</span><button class="d-btn cerrar" type="button" aria-label="Cerrar">✕</button></div>
+  <div class="d-cuerpo">
+    <h2 id="h-t-quererme">Volver a quererme</h2>
+    <div class="lectura">
+<p>¿Cómo volver a aprender a quererme si cuando se suponía que me cuidaba dejé de entenderme para pensarte a vos? Todavía me encuentro tratando de explicarme que si yo misma me hago a un lado, ¿por qué alguien más me pondría en su camino? Y es que estar en la tentativa de ese "otro utópico" que te complete y te salve es una postura tan cómoda. Pero nunca creí en los cuentos de Disney, y mi película favorita era <em>La leyenda de Sleepy Hollow</em>. Así que sigamos con la analogía, y junto a Alicia perdamos la cabeza para encontrarnos a nosotros mismos en un mar de decisiones ajenas.</p>
+<p>Me gustaría dejar de buscar el país de las maravillas, pero recorriendo pozos la esperanza es encontrar otros fondos.</p>
+<p>¿Si mi cumpleaños es la mejor fecha, cómo puedo detestarla el resto de los días? Empiezo a conocerme y me abandono; el color del fuego se ve más interesante cuando estás a oscuras.</p>
+<p>¿Por qué seguís acá, todavía buscando un sentido? Bueno, lo lamento, pero nada de esto lo tiene. Y no voy a inventarte respuestas para acallar preguntas que todavía me hago. Los cuentos de hadas también son mercancía.</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="caso texto" id="t-sanar" aria-labelledby="h-t-sanar">
+  <div class="d-cab"><span class="tipo">Cuento</span><button class="d-btn cerrar" type="button" aria-label="Cerrar">✕</button></div>
+  <div class="d-cuerpo">
+    <h2 id="h-t-sanar">Todos merecen sanar sus heridas</h2>
+    <p class="aviso">Aviso de contenido: Habla de salud mental.</p>
+    <div class="lectura">
+<p>—¡HARTO ME TENÉS! —gritó Mariano, azotando la puerta de su cuarto violentamente. Él no era mal pibe: laburador, carismático, y hasta amable en contadas ocasiones. Pero tenía unos arrebatos que dejaban boquiabierto a cualquiera a quien se lo contara.</p>
+<p>A veces le daba por jetonear a la madre si le pedía que lavara los platos, argumentando que estaba cansado y lo tenía harto; otras veces simplemente se encerraba el día entero en su habitación como si de un adolescente hormonal se tratara.</p>
+<p>—Necesito ayuda, no me dejes solo —lo escuché pronunciar entre sollozos una tarde que pasé frente a su puerta, la cual estaba pegada al baño.</p>
+<p>—Tenés 40 años, Mariano. Ya no sé qué querés que haga. Tenés que tranquilizarte, ¿por qué no volvés con el psiquiatra? —Los llantos del otro lado aumentaron, y su respiración se notaba entrecortada.</p>
+<p>—¡SABÉS QUE NO ME SIRVE! Eso es para locos, y yo no estoy loco, estoy triste. Por favor, no me dejes solo. —Ya dentro del baño, pude escuchar cómo su mamá cerraba la habitación con desinterés. En ese momento me partió el corazón. Ver a los adultos llorar siempre fue algo que me dejaba perpleja; según mi inocencia eran humanos casi perfectos que solo lloraban cuando alguien moría y robaba parte de su alma. Quizás su alma sí estaba rota, o quizás el que había muerto era él.</p>
+<p>Por años mantuve la esperanza de verlo mejorar. Hasta sostuvimos enérgicas conversaciones sobre temáticas diversas que me demostraban que sí existía una perspectiva del mundo debajo de esa carcasa vacía, pero la química terminaba desintegrándose de un día para otro con algún bajón en su energía.</p>
+<p>Pasaron los años y, además de sobrepoblarse su cabellera de grises, comenzaron a crecerle pelones por el mismo estrés y ansiedad constante. Todavía vive con los padres, y trabaja donde no le gusta; pero yo ya no tengo fe.</p>
+<p>Me genera una constante inquietud el contraste entre Mariano y su hermana Fernanda y, la verdad, me asusta pensar qué hubiera pasado con ella: a quien todos aman, que siempre tiene una sonrisa y un comentario amable, a quien la gente recuerda su nombre y le dicen "Si todos fueran como vos el mundo sería muy diferente", quien es mi referente de resiliencia. Qué hubiera pasado con Fernanda, y conmigo, si tan solo hubiera tenido ese tonto prejuicio de "Los psicólogos son para locos", si se hubiera dejado llevar por la cantidad de veces que le dijeron "Estás exagerando, solo metele ganas y vas a estar bien"; tal vez yo no estaría acá, ni tendría una historia que contar, pero lo que es seguro es que ella ya no estaría.</p>
+<p>Se me anuda la garganta cada vez que caigo en la cuenta de que la vida de Mariano pudo llegar a ser esa, a ser un referente de resiliencia, y no uno de "a veces hay que perder la esperanza". Porque no me parece justo que dos personas que nacieron en el mismo hogar e igual de rotos no reciban la misma oportunidad de mejorar. Los psicólogos no son para locos, son para quienes quieren mejorar, porque si te rompés una pierna no decís que los doctores son para los que tienen cáncer. Todos merecen sanar sus heridas.</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="caso texto" id="t-tristeza" aria-labelledby="h-t-tristeza">
+  <div class="d-cab"><span class="tipo">Cuento</span><button class="d-btn cerrar" type="button" aria-label="Cerrar">✕</button></div>
+  <div class="d-cuerpo">
+    <h2 id="h-t-tristeza">Tristeza</h2>
+    <p class="aviso">Aviso de contenido: Tiene escenas sexuales explícitas, consumo de sustancias y habla de salud mental.</p>
+    <div class="lectura">
+<p>¿Por qué siempre pienso en vos cuando estoy con él? Esa pregunta me atormentaba la cabeza cada vez que salía a caminar. Sabía que la respuesta era bastante más fácil de lo que pretendía; pero por más que mis pensamientos decían querer saberla, creo que yo no estaba lista para eso.</p>
+<p>Pasaba horas recorriendo tu cuerpo con mi boca en mi tiempo libre. Imaginando que llenaba tus vacíos y me convertía en el juguete del que abusabas cuando te sentías chiquita e incompleta. Porque si hay algo que tengo claro es que nada sano sale de nosotras, y el término "toxicidad" se queda chico al narrarte, o al contar lo que me pasa con vos. Sé que amás tener tu colección de "levanta egos" que te reafirmen lo hermosa que sos para no tener que trabajar tu autoestima vos misma. Y traté de correr de eso, de alejarme de tu mierda y del círculo vicioso en el que me meto yo sola; pero ese trauma de ser el héroe que necesito que sean conmigo me persigue.</p>
+<p>Caminé por la cornisa del puente, tratando de hacer una estúpida analogía dramática, y me cansé. Me cansé de mí misma y del juego eterno de querer ser el muñeco de alguien más. No sos vos, no fue el anterior, y tampoco va a ser el siguiente. Soy yo, yo y mi poco amor propio, que me grita por cada poro que no merezco a alguien sano que me valore, porque ni yo lo hago. Soy yo y la mierda que tengo adentro que me ata a personas rotas; soy yo con mi obsesión asquerosa de, cada vez que me siento bien o tranquila, tener que enredarme en un nudo emocional de novela barata.</p>
+<p>—Todo esto es tu culpa.</p>
+<p>Le dije indignada en el medio del recorrido.</p>
+<p>—Ya estoy cansada, cansada de vos y de todas las vueltas que das conmigo. No soy tu propiedad, y estoy harta de tener que cargar con vos y lo que hacés en mí. Dejame sola de una puta vez, ya estoy harta de esto.</p>
+<p>Ella solo sonrió pícara.</p>
+<p>—¿Desde que salimos estás pensando en mí? Con razón tan calladita.</p>
+<p>Tiró de la cadena que amarraba mi cuello, haciendo que me acercara bruscamente a ella. Acarició con la yema de sus dedos mis labios y me mordió. Odio que haga de mí lo que quiera; y que con una simple acción ponga en marcha mi imaginación, volviéndome loca durante horas.</p>
+<p>No era justo, hacía años que leía mis patrones y perfeccionaba su lenguaje verbal y corporal para tenerme en la palma de su mano. No podía de un momento a otro solo pretender que sus manipulaciones no me afectaran.</p>
+<p>—Ya estoy cansada, volvamos a casa —me dijo al oído.</p>
+<p>Acostada con las piernas entrelazadas solo podía admirar su cuerpo. No me cansaba de recorrer con la mirada cada milímetro de su piel. Casi sin pensarlo me acercaba y besaba con ternura sus senos; mordiendo sin mucha presión y limitándome a admirar: su pezón irguiéndose, sus vellos erizados y cómo en la areola aparecían pequeños puntitos que sobresalían de su piel. La seguía besando y escuchaba cómo su respiración se agitaba. Ella apretaba las piernas con más fuerza y clavaba sus uñas de acrílico en mi cuello. Levantando mi mirada nos entrelazamos en besos, piernas y gemidos.</p>
+<p>El timbre sonó y me levanté de la cama agitada. Hacía horas que estaba ahí a oscuras. Desbloqueé el celular y marcaba la hora, catorce y treinta, y una llamada perdida de Prozac. La culpa me invadió. Ella se dio cuenta y murmuró: "Quedate conmigo". La ignoré. Y, como si acabara de tomarme un litro de café, la energía volvió a mi cuerpo y salí, después de días.</p>
+<p>Cada vez que volvía, me estaba esperando. Me tiraba a la cama, y con sus carnosos labios me convencía de ignorar al mundo entre sus piernas y llenar nuestros vacíos con el calor de las sábanas.</p>
+<p>—Abrí la boca, y no vayas a escupir.</p>
+<p>—Sabe a vacío.</p>
+<p>—Te quema, pero no sabe a nada de eso.</p>
+<p>—Creo que quiero vomitar, y me tiembla la mandíbula.</p>
+<p>—Es normal. Solo mirame.</p>
+<p>Con sus dedos bajó mis párpados, y comenzó a recorrer mi muslo al ritmo de "Once upon a December". Un cosquilleo, que comenzó en mi nuca, se extendió rápido hacia todas mis extremidades. Las bailarinas de colores llenaban la habitación y de la nada, negro. Todos los ojos me miraban, y ella seguía bailando en mí; y reía. No entendía por qué seguía haciéndome eso. Los ojos no se iban, pero a veces se cerraban. El nudo en mi garganta era enorme; y estaba tan triste que mi cuerpo no se limitaba a llorar por mis ojos: cada poro lloraba por mí. La música no se callaba, cada vez gritaba más, y caía en un círculo donde todos se reían de mí.</p>
+<p>—¡Andate, dejame sola!</p>
+<p>Le grité como pude, pero la música era más fuerte que mi voz; y sus suaves dedos, lejos de alejarse, se convirtieron en finas uñas que me abrían.</p>
+<p>La música por fin se apagó y pude abrir mis ojos; Tristeza seguía ahí, pero ya no tenía su hermosa cara. Era una mancha negra humanoide frente a mí. Miré sus ojos y reflejaban mi mirada. Me acerqué y me vi ahí: arrodillada entre sus brazos, llorando. Después me envuelven nuevamente los ojos y yo cierro los míos, pero siguen ahí, todos. La vida es una mierda y luego mueres.</p>
+<p>Apreté con fuerza mis ojos, tanteé con las manos la habitación y me enfrenté a un espejo. Abrí los ojos y me miré. Tristeza estaba atrás mío, todavía sosteniendo una cadena hasta mi cuello.</p>
+<p>Me giré, tomé sus manos y bailamos. A veces la vida es una mierda y sigues viviendo. Nuevamente miré sus ojos, y la besé al ritmo de la música. Sentí sus dudas y sus temores, saboreé sus lágrimas y reviví sus fracasos e inseguridades.</p>
+<p>—Gracias por nunca dejarme sola —murmuré.</p>
+<p>Las mandalas de colores terminaron de nublar mis sentidos, y el olor a mar estaba en todas partes. Meneaba mi cuerpo al ritmo de la música y acariciaba mi pelo, mis brazos, mis pies. Todo estaba negro y las estrellas hacían fila para brillar frente a mis ojos. Sentía el respirar de las paredes y nos sincronizamos. Una infinidad de yos creábamos un círculo y nos besábamos. Con mis dedos acariciaba la alfombra, de la nada era un simple esqueleto, y lograba identificar el vacío; estaba detrás de mi garganta. Lo tragué. Seguí bailando con el aire. No existe tal cosa como buenas personas o malas personas; solo somos personas, que hacen cosas buenas a veces y cosas malas otras veces. Y todo lo que podemos hacer es tratar de hacer menos cosas malas y más cosas buenas. Pero nunca vamos a ser algo así como "buenas personas", porque no existe.</p>
+<p>Cuando todo se disipó, ella ya no estaba. Era libre. <em>Here comes the sun, and I say it's all right.</em></p>
+<p>—Gracias —volví a murmurar mientras caía entredormida al suelo.</p>
+    </div>
+  </div>
+</dialog>
+
 <script>
+  var gal = document.querySelector(".galeria");
+  document.querySelector(".flecha-g.ant").addEventListener("click", function () { gal.scrollBy({ left: -gal.clientWidth * 0.8 }); });
+  document.querySelector(".flecha-g.sig").addEventListener("click", function () { gal.scrollBy({ left: gal.clientWidth * 0.8 }); });
   document.querySelectorAll("[data-texto]").forEach(function (b) {
     b.addEventListener("click", function () { var d = document.getElementById(b.dataset.texto); d.showModal(); d.querySelector(".d-cuerpo").scrollTop = 0; });
   });
